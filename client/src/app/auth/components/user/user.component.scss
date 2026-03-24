@@ -1,0 +1,160 @@
+/* Page Container */
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #1e293b, #334155);
+  font-family: Arial, sans-serif;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 520px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: #ffffff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Card Header */
+.card-header {
+  background: #0f172a; /* dark instead of blue */
+  color: #ffffff;
+
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+
+  padding: 16px;
+}
+
+.card-header h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+/* Card Body */
+.card-body {
+  padding: 28px;
+}
+
+/* Form */
+.user-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+/* Labels */
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Inputs (BIGGER) */
+.form-control {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+
+  font-size: 16px;
+  background-color: #f8fafc;
+
+  transition: 0.2s;
+}
+
+/* Focus */
+.form-control:focus {
+  border-color: #0f172a;
+  background-color: #ffffff;
+
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.15);
+}
+
+/* Button */
+.btn-submit {
+  margin-top: 14px;
+  padding: 14px;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #020617, #0f172a);
+}
+
+/* Error */
+.error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* Success Message */
+.success {
+  margin-top: 15px;
+  padding: 12px;
+
+  background-color: #ecfdf5;
+  color: #065f46;
+
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Login Link */
+.task-list {
+  display: block;
+  margin-top: 15px;
+  text-align: center;
+
+  text-decoration: none;
+  font-size: 14px;
+
+  color: #334155;
+  font-weight: 500;
+}
+
+.task-list:hover {
+  text-decoration: underline;
+  color: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    margin: 20px;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .form-control {
+    font-size: 15px;
+    padding: 12px;
+  }
+}

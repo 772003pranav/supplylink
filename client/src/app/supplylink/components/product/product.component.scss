@@ -1,0 +1,133 @@
+/* Page Background Wrapper */
+.page-container {
+  min-height: calc(100vh - 70px); /* adjust for navbar */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #1e293b, #334155);
+  padding: 20px;
+}
+
+/* Form Card */
+.user-form {
+  width: 100%;
+  max-width: 520px;
+
+  background: #ffffff;
+  padding: 28px;
+
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Inputs & Select */
+.form-control,
+select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+
+  font-size: 15px;
+  background-color: #f8fafc;
+
+  transition: 0.2s;
+}
+
+/* Focus */
+.form-control:focus,
+select:focus {
+  border-color: #334155;
+  background-color: #ffffff;
+
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.15);
+}
+
+/* Button */
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+
+  background: linear-gradient(135deg, #334155, #1e293b);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+/* Success */
+.success {
+  margin-top: 15px;
+  padding: 12px;
+
+  background-color: #ecfdf5;
+  color: #065f46;
+
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Error */
+.error {
+  margin-top: 15px;
+  padding: 12px;
+
+  background-color: #fee2e2;
+  color: #991b1b;
+
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Link */
+.task-list {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+
+  text-decoration: none;
+  font-size: 14px;
+
+  color: #334155;
+  font-weight: 500;
+}
+
+.task-list:hover {
+  text-decoration: underline;
+  color: #1e293b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .user-form {
+    padding: 20px;
+  }
+}

@@ -16,7 +16,7 @@ export class UserComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private authService: AuthService
-    ) { }
+    ) {}
 
     ngOnInit(): void {
         this.userForm = this.formBuilder.group({
@@ -40,18 +40,32 @@ export class UserComponent implements OnInit {
         if (this.userForm.valid) {
             this.authService.createUser(this.userForm.value).subscribe({
                 next: (response) => {
+                    console.log("SUCCESS RESPONSE:", response);
                     this.successMessage = "User created successfully";
+                    this.errorMessage = null;
                     this.userForm.reset();
-                    this.errorMessage = "";
                 },
-                error: (error) => {
-                    console.log(error);
-                    this.errorMessage = error.error ?? "Please fill the form correctly";
+                error: (error: HttpErrorResponse) => {
+                    console.log("FULL ERROR:", error);
+                    console.log("ERROR BODY:", error.error);
+
+                    // Universal error handling
+                    if (typeof error.error === "string") {
+                        this.errorMessage = error.error;
+                    } else if (error.error?.message) {
+                        this.errorMessage = error.error.message;
+                    } else if (error.message) {
+                        this.errorMessage = error.message;
+                    } else {
+                        this.errorMessage = "Please fill the form correctly";
+                    }
+
+                    this.successMessage = null;
                 }
             });
-        }
-        else {
+        } else {
             this.errorMessage = "Please fill the form correctly";
+            this.successMessage = null;
         }
     }
 }

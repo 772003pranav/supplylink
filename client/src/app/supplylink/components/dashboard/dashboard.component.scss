@@ -1,0 +1,241 @@
+/* Dashboard Container */
+.dashboard-container {
+  padding: 24px;
+  min-height: 100vh;
+
+  background: linear-gradient(135deg, #eef2ff, #e0f2fe); /* SAME as login */
+
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* Section Cards */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.2s ease;
+}
+
+/* Optional subtle hover */
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Headings */
+h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Empty List */
+.empty-list {
+  padding: 14px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 14px;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+/* Table Header */
+.table thead {
+  background: hsl(209, 27%, 34%);   /* light grey */
+  color: #f0f2f7;        /* dark text */
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* Rows */
+.table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: 0.2s;
+}
+
+/* Zebra rows (better readability) */
+.table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.table tbody tr:hover {
+  background-color: #e2e8f0;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+/* Edit */
+.btn-edit {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.btn-edit:hover {
+  background-color: #1e293b;
+}
+
+/* Delete */
+.btn-delete {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-delete:hover {
+  background-color: #b91c1c;
+}
+
+/* Submit */
+.btn-submit {
+  background: linear-gradient(135deg, #334155, #1e293b);
+  color: #ffffff;
+}
+
+/* Cancel */
+.btn-cancel {
+  background-color: #94a3b8;
+  color: #ffffff;
+}
+
+/* Selected Row */
+.selected {
+  background-color: #dbeafe !important;
+  cursor: pointer;
+}
+
+/* Supplier Info */
+.supplier-info p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup Content */
+.popup-content {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 14px;
+  width: 420px;
+  max-width: 90%;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Popup Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.popup-header h2 {
+  font-size: 18px;
+  color: #111827;
+}
+
+/* Close Button */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+/* Inputs */
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+/* Focus */
+.form-control:focus {
+  border-color: hsl(214, 19%, 36%);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.15);
+}
+
+/* Popup Actions */
+.popup-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .popup-content {
+    width: 90%;
+  }
+
+  .table th,
+  .table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

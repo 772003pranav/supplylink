@@ -1,32 +1,48 @@
-<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-  <label>
+<div class="login-wrapper">
+
+  <!--  Branding -->
+  <h2 class="title">SupplyLink</h2>
+  <p class="subtitle">Manage your supply chain smarter </p>
+
+  <!-- Login Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+    <label>
       Username:
       <input type="text" formControlName="username" />
-      <p class="error" *ngIf="
-        loginForm.controls['username']['touched'] &&
-        loginForm.controls['username'].errors &&
-        loginForm.controls['username'].errors['required']
-      ">
-          Username is required
-      </p>
-  </label>
 
-  <label>
+      <p class="error" *ngIf="
+        loginForm.controls['username'].touched &&
+        loginForm.controls['username'].errors?.['required']
+      ">
+        Username is required
+      </p>
+    </label>
+
+    <label>
       Password:
       <input type="password" formControlName="password" />
+
       <p class="error" *ngIf="
-        loginForm.controls['password']['touched'] &&
-        loginForm.controls['password'].errors &&
-        loginForm.controls['password'].errors['required']
+        loginForm.controls['password'].touched &&
+        loginForm.controls['password'].errors?.['required']
       ">
-          Password is required
+        Password is required
       </p>
-  </label>
+    </label>
 
-  <button type="submit">Log in</button>
-  <a routerLink="/auth/add-user" class="task-list" class="task-list">Sign up</a>
+    <button type="submit">Log in</button>
 
-  <div *ngIf="errorMessage" class="error">
+    <!-- Signup Link -->
+    <a routerLink="/auth/add-user" class="signup-link">
+      Sign up
+    </a>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error">
       <p>{{ errorMessage }}</p>
-  </div>
-</form>
+    </div>
+
+  </form>
+
+</div>

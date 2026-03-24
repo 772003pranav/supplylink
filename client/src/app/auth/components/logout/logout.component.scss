@@ -1,1 +1,61 @@
-button { min-width: 120px; }
+/* Logout Container */
+.logout-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Logout Button */
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: none;
+
+  background: linear-gradient(135deg, #a5abbd, #6479af);
+  color: #ffffff;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.logout-button:hover {
+  background: linear-gradient(135deg, hsl(228, 33%, 32%), hsl(226, 20%, 46%));
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Active */
+.logout-button:active {
+  transform: translateY(0);
+  filter: brightness(0.98);
+}
+
+/* Focus */
+.logout-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(106, 140, 255, 0.35);
+}
+
+/* Disabled */
+.logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Danger Variant (optional) */
+.logout-button--danger {
+  background: linear-gradient(135deg, #c0362c, #d94a3f);
+}
+
+.logout-button--danger:hover {
+  background: linear-gradient(135deg, #a62e25, #c9433a);
+}

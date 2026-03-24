@@ -1,2 +1,139 @@
-.container { max-width: 480px; }
-.card { border-radius: 8px; }
+/* Full Page */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  background: linear-gradient(135deg, #1e293b, #334155);
+  font-family: Arial, sans-serif;
+}
+
+/* Wrapper */
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Title */
+.title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 16px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Card */
+.login-form {
+  width: 100%;
+  max-width: 420px;
+
+  background: #ffffff;
+  padding: 34px;
+
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.login-form label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #1f2937;
+}
+
+/* Inputs */
+.login-form input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+
+  font-size: 16px;
+  background-color: #f8fafc;
+
+  box-sizing: border-box;
+}
+
+/* Focus */
+.login-form input:focus {
+  border-color: #0f172a; /* dark instead of blue */
+  background-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.15);
+}
+
+/* Button (UPDATED - no blue) */
+.login-form button {
+  margin-top: 22px;
+  padding: 14px;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-form button:hover {
+  background: linear-gradient(135deg, #020617, #0f172a);
+}
+
+/* Error */
+.error {
+  font-size: 13px;
+  color: #dc2626;
+  margin-top: 6px;
+}
+
+/* Signup Link (UPDATED - no bright blue) */
+.signup-link {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #334155;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+  color: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-form {
+    margin: 20px;
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .login-form input {
+    font-size: 15px;
+    padding: 12px;
+  }
+}
