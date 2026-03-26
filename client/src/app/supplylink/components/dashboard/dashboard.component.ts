@@ -19,15 +19,14 @@ export class DashboardComponent implements OnInit {
     userSupplier!: Supplier;
     supplierWarehouses: Warehouse[] = [];
     selectedWarehouseProducts: Product[] = [];
+    
     selectedWarehouseId: number | undefined;
-
-    // ✅ NEW VARIABLE (FIX)
-    selectedWarehouseName: string = '';
+    selectedWarehouseName: string = '';   // DISPLAY NAME
 
     role!: string | null;
     userId!: number;
 
-    // Popup variables
+    // Popup for editing product
     showProductPopup: boolean = false;
     productForm!: FormGroup;
     currentProduct: Product | null = null;
@@ -36,7 +35,7 @@ export class DashboardComponent implements OnInit {
         private supplyLinkService: SupplyLinkService,
         private router: Router,
         private formBuilder: FormBuilder
-    ) { }
+    ) {}
 
     ngOnInit(): void {
         this.role = localStorage.getItem("role");
@@ -134,14 +133,14 @@ export class DashboardComponent implements OnInit {
                     next: (warehouses) => {
                         this.supplierWarehouses = warehouses;
 
-                        if (this.supplierWarehouses.length > 0) {
-                            // ✅ Set default selected warehouse
-                            const firstWarehouse = this.supplierWarehouses[0];
+                        if (warehouses.length > 0) {
+                            const first = warehouses[0];
 
-                            this.selectedWarehouseId = firstWarehouse.warehouseId;
-                            this.selectedWarehouseName = firstWarehouse.warehouseName; // 🔥 FIX
+                            // Set selected warehouse ID + Name
+                            this.selectedWarehouseId = first.warehouseId;
+                            this.selectedWarehouseName = first.warehouseName;
 
-                            this.loadProductsForWarehouse(firstWarehouse.warehouseId);
+                            this.loadProductsForWarehouse(first.warehouseId);
                         }
                     },
                     error: (error) => console.error('Error loading warehouses:', error)
@@ -154,13 +153,13 @@ export class DashboardComponent implements OnInit {
     loadProductsForWarehouse(warehouseId: number): void {
         this.supplyLinkService.getAllProductByWarehouse(warehouseId).subscribe({
             next: (products) => this.selectedWarehouseProducts = products,
-            error: (error) => console.error(`Error loading products for warehouse ${warehouseId}:`, error)
+            error: (error) => console.error(`Error loading products for ${warehouseId}`, error)
         });
     }
 
     onWarehouseSelect(warehouse: Warehouse): void {
         this.selectedWarehouseId = warehouse.warehouseId;
-        this.selectedWarehouseName = warehouse.warehouseName; // 🔥 FIX
+        this.selectedWarehouseName = warehouse.warehouseName;
 
         this.loadProductsForWarehouse(warehouse.warehouseId);
     }

@@ -155,45 +155,45 @@
             </table>
         </section>
 
-        <!-- ✅ FINAL FIXED PRODUCTS SECTION -->
-        <section class="card">
-            <h3>
-                Products in 
-                {{ selectedWarehouseName || 'Select a Warehouse' }} 
-                ({{ selectedWarehouseProducts.length }})
-            </h3>
+        <!--  FINAL FIXED PRODUCTS SECTION -->
+    <section class="card">
+    <h3>
+        Products in 
+        {{ selectedWarehouseName || 'Select a Warehouse' }} 
+        ({{ selectedWarehouseId || '—' }})
+    </h3>
 
-            <div *ngIf="selectedWarehouseProducts.length === 0" class="empty-list">
-                No products available.
-            </div>
+    <div *ngIf="selectedWarehouseProducts.length === 0" class="empty-list">
+        No products available.
+    </div>
 
-            <table *ngIf="selectedWarehouseProducts.length !== 0" class="table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Product Name</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Warehouse Name</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+    <table *ngIf="selectedWarehouseProducts.length !== 0" class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Warehouse Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-                <tbody>
-                    <tr *ngFor="let product of selectedWarehouseProducts">
-                        <td>{{ product.productId }}</td>
-                        <td>{{ product.productName }}</td>
-                        <td>{{ product.quantity }}</td>
-                        <td>{{ product.price }}</td>
-                        <td>{{ product.warehouse.warehouseName }}</td>
-                        <td class="actions">
-                            <button class="btn btn-edit" (click)="editProduct(product)">Edit</button>
-                            <button class="btn btn-delete" (click)="deleteProduct(product)">Delete</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        <tbody>
+            <tr *ngFor="let product of selectedWarehouseProducts">
+                <td>{{ product.productId }}</td>
+                <td>{{ product.productName }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.warehouse.warehouseName }}</td>
+                <td class="actions">
+                    <button class="btn btn-edit" (click)="editProduct(product)">Edit</button>
+                    <button class="btn btn-delete" (click)="deleteProduct(product)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
 
     </ng-container>
 
